@@ -1,0 +1,715 @@
+/* ============================================================
+   LUCA BELPASSI — styles.css
+   ============================================================ */
+
+/* -------------- VARIABILI -------------- */
+:root {
+  --ink: #111;
+  --ink-soft: #444;
+  --ink-mute: #999;
+  --line: #e6e6e6;
+  --bg: #fff;
+
+  --wrap: 1200px;
+  --pad: 24px;
+  --header-h: 70px;
+
+  --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  /* DISPLAY / CORSIVO — cambia QUESTA riga e cambi tutto il sito.
+     Ora: stack serif con fallback veri (Times New Roman NON esiste su
+     Android: senza fallback ripiegava su font a caso, diverse per ogni utente).
+     Se passi a una sola grottesca come dicevamo:
+       --font-display: var(--font-body);
+     ...e togli i font-style: italic marcati con [display] */ 
+  --font-display: 'Times New Roman', 'Tinos', 'Liberation Serif', Times, serif;
+
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* -------------- RESET / BASE -------------- */
+* { box-sizing: border-box; }
+
+/* Il reset che mancava: figure ha margin 1em 40px di default.
+   Era il motivo per cui hero e about erano rientrate di 40px per lato. */
+body, h1, h2, h3, p, figure, blockquote {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--bg);
+  padding-top: var(--header-h);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* Focus visibile: prima non si vedeva dove eri navigando col Tab */
+a:focus-visible,
+button:focus-visible,
+.masonry-item img:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.lightbox :focus-visible {
+  outline-color: #fff;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: var(--pad);
+  top: var(--pad);
+  z-index: 1100;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+/* -------------- SCROLLBAR -------------- */
+/* Era dichiarata due volte in conflitto (html #111, poi * #333).
+   Il selettore * si applicava a ogni nodo del DOM per niente. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #333 var(--bg);
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background-color: #333;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background-color: #000; }
+
+/* -------------- LAYOUT -------------- */
+.site-wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* -------------- HEADER -------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+/* BUG CORRETTO: era width: 1200px fissa.
+   Tra 769px e 1199px il nav finiva fuori schermo, e siccome l'header è
+   fixed non generava scrollbar: spariva e basta. */
+.header-inner {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 20px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Ora è un <a>: senza questo te lo ritrovi blu e sottolineato */
+.brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* BUG CORRETTO: mancava display:flex, quindi su mobile gap/flex-wrap/
+   justify-content erano ignorati e i link si toccavano */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-nav a {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: #222;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.site-nav a:hover { opacity: 1; }
+.site-nav a[aria-current="page"] { opacity: 0.4; }
+
+/* -------------- HERO -------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+  padding: 80px 0;
+  min-height: 80vh;
+}
+
+.hero-inner h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 10px 0 20px;
+  letter-spacing: -1px;
+}
+
+.hero-editorial-sub {
+  font-family: var(--font-display);                /* [display] */
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #555;
+  margin-bottom: 40px;
+  line-height: 1.3;
+}
+
+.hero-subtitle {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: var(--ink-mute);
+  margin-bottom: 10px;
+}
+
+/* Era height:550px + object-fit:cover: ritagliava un verticale in orizzontale.
+   E la box-shadow a blur 0 era il finto "rettangolo sfalsato" da template. */
+.hero-image-wrap
+{
+   overflow: hidden;
+}
+.hero-image-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transform: scale(1.12);
+  transform-origin: center 40%;
+  
+}
+
+.hero-cta {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: #333;
+  opacity: 0.2;
+  margin: 10px 0;
+}
+
+/* -------------- LINK TESTUALI -------------- */
+/* .btn è stato rimosso: non era usato in nessuna pagina */
+.btn-text,
+.link-text {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 3px;
+  transition: opacity 0.2s ease;
+}
+.btn-text:hover,
+.link-text:hover { opacity: 0.6; }
+
+/* -------------- ANIMAZIONI -------------- */
+.fade-in {
+  animation: fadeIn 1.2s ease-out forwards;
+  opacity: 0;
+}
+.fade-in-up {
+  animation: fadeInUp 1s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.fade-in-delay {
+  animation: fadeIn 1.2s ease-out 0.3s forwards;
+  opacity: 0;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+/* -------------- MASONRY -------------- */
+.masonry-wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 32px 0 40px;
+  overflow: hidden;
+}
+
+.masonry {
+  display: block;
+  margin: 0 -10px;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+.masonry.loaded { opacity: 1; }
+
+.masonry-item {
+  float: left;
+  width: 33.333%;
+  padding: 0 10px 20px;
+  margin: 0;
+}
+
+.masonry-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: zoom-in;
+  transition: opacity 0.3s var(--ease);
+}
+/* Era translateY(-2px) + z-index (ignorato: l'elemento non è positioned).
+   2px sono sotto la soglia percettiva: o si vede, o non serve. */
+.masonry-item img:hover { opacity: 0.82; }
+
+/* -------------- LIGHTBOX -------------- */
+/* Il JS usa .is-open, non più style.display */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 12, 12, 0.97);   /* era rgba(255,255,255,0.8) */
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.lightbox.is-open { display: flex; }
+
+.lightbox-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Era dichiarato due volte (85vh e poi 75vh per le thumbs). Unificato. */
+.lightbox-content img {
+  max-width: 92vw;
+  max-height: 88vh;
+  object-fit: contain;
+  pointer-events: auto;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #fff;                /* erano #111 su fondo bianco */
+  padding: 20px;
+  cursor: pointer;
+  z-index: 2001;
+  transition: opacity 0.2s;
+  opacity: 0.85;
+}
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover { opacity: 1; }
+
+.lightbox-close { top: 10px; right: 10px; }
+.lightbox-prev  { left: 10px;  top: 50%; transform: translateY(-50%); }
+.lightbox-next  { right: 10px; top: 50%; transform: translateY(-50%); }
+
+/* Le miniature sono fuori: sfocate a 60px di altezza, sovrapposte alla pagina,
+   e scaricavano tutte e 35 le foto al load annullando il loading="lazy". */
+.lightbox-thumbs { display: none; }
+
+/* -------------- GALLERY HEADER -------------- */
+.gallery-header {
+  display: block;
+  margin: 0;
+  padding: 24px 0 0;
+  width: 100%;
+}
+
+.project-heading,
+.project-desc { padding: 0; }
+
+.project-desc { max-width: 62ch; }
+
+.project-category {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.project-title {
+  font-family: var(--font-display);              
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 25px;
+  line-height: 1.1;
+}
+
+.project-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 70ch;
+  text-wrap: balance;        
+  column-count: 1;
+  column-gap: 60px;
+  text-align: left;
+  hyphens: manual;
+}
+
+/* -------------- ABOUT -------------- */
+.about-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 60px var(--pad) 100px;
+}
+
+.about-img img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.about-text { padding-right: 20px; }
+
+.about-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.about-text h1 {
+  font-size: 3rem;
+  margin: 0 0 30px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+/* Ora è un <p> nell'HTML, non più un <h2>: la resa non cambia */
+.editorial-quote {
+  font-family: var(--font-display);               /* [display] */
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 30px;
+  line-height: 1.3;
+}
+
+.about-text p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+}
+
+.about-footer {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.about-footer p {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+/* -------------- CONTACT -------------- */
+.contact-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 100px var(--pad) 80px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Erano nell'HTML ma non erano mai state definite */
+.contact-center { text-align: center; }
+.contact-intro { max-width: 640px; }
+
+.meta-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--ink-mute);
+  margin-bottom: 20px;
+}
+
+.editorial-headline {
+  font-family: var(--font-display);   
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 50px;
+}
+
+.contact-action {
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.action-link {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  padding: 15px 30px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.action-link:hover {
+  background-color: var(--ink);
+  color: #fff;
+}
+
+/* NUOVA: l'indirizzo in chiaro sotto il bottone.
+   I mailto da soli convertono male: chi usa Gmail nel browser copia e incolla. */
+.contact-email {
+  font-size: 0.9rem;
+  margin: 0;
+}
+.contact-email a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.2s;
+}
+.contact-email a:hover { border-color: var(--ink); }
+
+.contact-meta {
+  display: flex;
+  gap: 60px;
+  border-top: 1px solid var(--line);
+  padding-top: 40px;
+}
+.meta-item p,
+.meta-link {
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin: 0;
+  text-decoration: none;
+}
+.meta-link {
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.meta-link:hover { border-bottom-color: var(--ink); }
+
+/* NUOVA: le tre miniature che chiudono la pagina */
+.contact-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-top: 80px;
+}
+.contact-gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s var(--ease);
+}
+.contact-gallery a:hover img { opacity: 0.8; }
+
+/* -------------- FOOTER -------------- */
+.site-footer {
+  padding: 50px 0;
+  text-align: center;
+}
+.footer-inner {
+  opacity: 0.75;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+.footer-ig {
+  color: var(--ink);           /* l'SVG usa fill="currentColor" */
+  line-height: 0;
+}
+.footer-ig svg { opacity: 0.7; transition: 0.25s; }
+.footer-ig:hover svg { opacity: 1; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* --- Tablet / laptop piccoli --- */
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 40px 0;
+    gap: 40px;
+  }
+  .hero-inner h1 { font-size: 3rem; }
+  .hero-cta { justify-content: center; }
+
+  .hero-image-wrap {
+    order: -1;
+  }
+  .hero-image-wrap img {
+    aspect-ratio: 4 / 5;
+    max-height: 70vh;
+  }
+
+  .about-wrap {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding: 40px var(--pad);
+    text-align: left;
+  }
+  .about-text { padding-right: 0; }
+  .about-text h1 { font-size: 2.5rem; }
+  .editorial-quote { font-size: 1.5rem; }
+
+  .masonry-item { width: 50%; }
+}
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+  body { padding-top: 80px; }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px var(--pad);
+  }
+  .brand { font-size: 1.4rem; }
+
+  .site-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .site-nav a {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .hero { text-align: center; }
+  .hero-inner h1 { font-size: 2.5rem; }
+  .hero-editorial-sub { font-size: 1.4rem; }
+  .hero-cta { justify-content: center; }
+
+  .project-desc { column-count: 1; }
+  .editorial-headline { font-size: 1.8rem; }
+
+  .contact-wrap { padding-top: 60px; }
+  .contact-meta { gap: 40px; flex-direction: row; }
+  .contact-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 60px;
+    gap: 8px;
+  }
+  .contact-gallery a:last-child { grid-column: span 2; }
+  .contact-gallery a:last-child img { aspect-ratio: 16 / 10;  object-position: center 45%}
+
+  /* Tap target: 44px minimi, e le frecce non devono coprire la foto */
+  .lightbox-close,
+  .lightbox-prev,
+  .lightbox-next { padding: 14px; }
+}
+
+/* --- Mobile stretto --- */
+@media (max-width: 600px) {
+  .site-wrap { padding: 0 24px; }
+
+  .masonry { margin: 0 -5px; }
+  .masonry-item {
+    width: 50%;
+    padding: 0 5px 10px;
+  }
+
+  .hero-inner h1 { font-size: 2.2rem; }
+  .hero-editorial-sub { font-size: 1.3rem; }
+
+  .gallery-header { padding: 24px 0 0; }
+  .project-title { font-size: 2rem; }
+  .project-desc { font-size: 0.95rem; line-height: 1.6; }
+  .editorial-headline { font-size: 1.6rem; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   Le classi .fade-* partono da opacity:0 e contano sull'animazione
+   per arrivare a 1. Senza questo blocco, chi ha le animazioni
+   disattivate vedeva una pagina BIANCA.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .fade-in,
+  .fade-in-up,
+  .fade-in-delay {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
