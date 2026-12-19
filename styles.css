@@ -21,7 +21,7 @@
      Android: senza fallback ripiegava su font a caso, diverse per ogni utente).
      Se passi a una sola grottesca come dicevamo:
        --font-display: var(--font-body);
-     ...e togli i font-style: italic marcati con [display] */ 
+     ...e togli i font-style: italic marcati con [display] */
   --font-display: 'Times New Roman', 'Tinos', 'Liberation Serif', Times, serif;
 
   --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -207,7 +207,7 @@ html {
   object-fit: cover;
   transform: scale(1.12);
   transform-origin: center 40%;
-  
+
 }
 
 .hero-cta {
@@ -373,7 +373,7 @@ html {
 }
 
 .project-title {
-  font-family: var(--font-display);              
+  font-family: var(--font-display);
   font-size: 2.8rem;
   font-weight: 400;
   color: var(--ink);
@@ -387,7 +387,7 @@ html {
   color: var(--ink-soft);
   margin: 0;
   max-width: 70ch;
-  text-wrap: balance;        
+  text-wrap: balance;
   column-count: 1;
   column-gap: 60px;
   text-align: left;
@@ -485,7 +485,7 @@ html {
 }
 
 .editorial-headline {
-  font-family: var(--font-display);   
+  font-family: var(--font-display);
   font-size: 2.6rem;
   font-weight: 400;
   line-height: 1.3;
@@ -621,7 +621,35 @@ html {
   .about-text h1 { font-size: 2.5rem; }
   .editorial-quote { font-size: 1.5rem; }
 
-  .masonry-item { width: 50%; }
+  /* ===== STRADA B — sotto i 900px niente Masonry: griglia CSS a 2 colonne,
+     ordine prevedibile (gli item si appaiano 1-2, 3-4, 5-6...). Il JS spegne
+     Masonry a questa soglia; i !important annullano eventuali stili inline
+     lasciati da Masonry durante il passaggio desktop -> mobile. ===== */
+  .masonry {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 0;
+    height: auto !important;        /* annulla l'altezza inline di Masonry */
+    position: static !important;
+  }
+  .masonry-item {
+    position: static !important;    /* annulla position:absolute di Masonry */
+    left: auto !important;
+    top: auto !important;
+    float: none;
+    width: auto;
+    padding: 0;
+    margin: 0;
+  }
+  /* Foto-occhiali (orizzontali) a tutta larghezza: niente buchi, fanno da stacco */
+  .masonry-item.wide {
+    grid-column: 1 / -1;
+  }
+  /* Ultima immagine a tutta larghezza: elimina l'orfana in fondo */
+  .masonry-item:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /* --- Mobile --- */
@@ -675,11 +703,8 @@ html {
 @media (max-width: 600px) {
   .site-wrap { padding: 0 24px; }
 
-  .masonry { margin: 0 -5px; }
-  .masonry-item {
-    width: 50%;
-    padding: 0 5px 10px;
-  }
+  /* La griglia 2 colonne (Strada B) resta attiva: qui riduciamo solo il gap */
+  .masonry { gap: 10px; }
 
   .hero-inner h1 { font-size: 2.2rem; }
   .hero-editorial-sub { font-size: 1.3rem; }

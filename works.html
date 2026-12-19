@@ -70,134 +70,155 @@
         </p>
       </section>
 
+      <!-- Desktop (>=901px): Masonry 3 colonne, ordine = ORDER_DESKTOP (nel <script>).
+           Mobile  (<=900px):  griglia CSS 2 colonne, ordine = ORDER_MOBILE.
+           I due ordini sono INDIPENDENTI: cambi la sequenza su un breakpoint
+           senza toccare l'altro, modificando le due liste nello <script>.
+           Ogni figure ha data-k = chiave usata in quelle liste.
+           Le foto-occhiali (class "wide") vanno a tutta larghezza su mobile:
+           niente buchi e fanno da stacco. L'HTML qui sotto è in ORDER_DESKTOP
+           (così è l'ordine di fallback se il JS non parte). -->
       <section class="masonry-wrap">
         <div class="masonry">
 
-          <!-- 1 -->
-          <figure class="masonry-item">
+          <figure class="masonry-item" data-k="armandomacchina">
             <img src="img/people/armandomacchina-1200.webp"
                  data-full="img/people/armandomacchina-1800.webp"
                  alt="Uomo alla guida di un'auto con occhiali da sole dalla montatura trasparente, illuminato dalla luce che entra dal tetto apribile."
                  loading="eager" decoding="async">
           </figure>
 
-          <!-- 2 -->
-          <figure class="masonry-item">
+          <figure class="masonry-item" data-k="ilaria">
             <img src="img/people/ilaria-1200.webp"
                  data-full="img/people/ilaria-1800.webp"
                  alt="Ritratto ravvicinato di ragazza con maglione a collo alto bordeaux che indossa occhiali da vista geometrici esagonali con montatura viola e blu."
                  loading="eager" decoding="async">
           </figure>
 
-          <!-- 3 -->
-          <figure class="masonry-item">
-            <img src="img/people/annacolore-1200.webp"
-                 data-full="img/people/annacolore-1800.webp"
+          <figure class="masonry-item" data-k="irina">
+            <img src="img/people/irina-1200.webp"
+                 data-full="img/people/irina-1800.webp"
                  alt="Donna con occhiali da sole oversize tartarugati dalla forma geometrica davanti a un murale coloratissimo."
                  loading="eager" decoding="async">
           </figure>
 
-          <!-- 4 -->
-          <figure class="masonry-item">
-            <img src="img/people/patrickcap-1200.webp"
-                 data-full="img/people/patrickcap-1800.webp"
+          <figure class="masonry-item" data-k="dariopensa">
+            <img src="img/people/dariopensa-1200.webp"
+                 data-full="img/people/dariopensa-1800.webp"
                  alt="Ritratto street style con cappellino nero e grandi occhiali da vista neri spessi."
-                 loading="lazy" decoding="async">
+                 loading="eager" decoding="async">
           </figure>
 
-          <figure class="masonry-item">
+          <!-- foto-occhiali: a tutta larghezza su mobile (class "wide") -->
+          <figure class="masonry-item wide" data-k="vistadragon">
             <img src="img/occhiali/vistadragon-1200.webp"
                  data-full="img/occhiali/vistadragon.webp"
                  alt="Uomo sorridente in stile classico con gilet in tweed e camicia bianca, tocca la montatura dei suoi occhiali da sole marroni guardando in camera."
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 5 -->
-          <figure class="masonry-item">
-            <img src="img/people/annastudio-1200.webp"
-                 data-full="img/people/annastudio-1800.webp"
+          <figure class="masonry-item" data-k="nicosolenero">
+            <img src="img/people/nicosolenero-1200.webp"
+                 data-full="img/people/nicosolenero-1800.webp"
                  alt="Riflesso nello specchio di una donna con caschetto biondo che prova una montatura cat-eye bianca in un ambiente luminoso."
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 6 -->
-          <figure class="masonry-item">
-            <img src="img/people/nicosolenero-1200.webp"
-                 data-full="img/people/nicosolenero-1800.webp"
+          <!-- FIX: il data-full era "annababour-1800.webp" (manca una r) -> full rotta nel lightbox. Corretto. -->
+          <figure class="masonry-item" data-k="annabarbour">
+            <img src="img/people/annabarbour-1200.webp"
+                 data-full="img/people/annabarbour-1800.webp"
                  alt="Ritratto in interno di giovane uomo con giacca beige e camicia a righe che indossa spessi occhiali da vista neri rotondi."
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 7 -->
-          <figure class="masonry-item">
+          <figure class="masonry-item" data-k="noemiquadro">
             <img src="img/people/noemiquadro-1200.webp"
                  data-full="img/people/noemiquadro-1800.webp"
                  alt="Donna elegante con occhiali da vista neri a forma cat-eye davanti a un dipinto classico."
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 8 -->
-          <figure class="masonry-item">
+          <figure class="masonry-item" data-k="lucaoutgood">
             <img src="img/people/lucaoutgood-1200.webp"
                  data-full="img/people/lucaoutgood-1800.webp"
                  alt="Ritratto lifestyle all'aperto di un uomo con braccia tatuate e t-shirt bianca che si aggiusta gli occhiali da sole rettangolari scuri."
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 9 — ALT DA SCRIVERE -->
-          <figure class="masonry-item">
-            <img src="img/people/dianametal-1200.webp"
-                 data-full="img/people/dianametal-1800.webp"
+          <!-- ALT DA SCRIVERE -->
+          <figure class="masonry-item" data-k="irinasmile">
+            <img src="img/people/irinasmile-1200.webp"
+                 data-full="img/people/irinasmile-1800.webp"
                  alt="TODO"
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 10 -->
-          <figure class="masonry-item">
+          <figure class="masonry-item" data-k="vincenzo">
             <img src="img/people/vincenzo-1200.webp"
                  data-full="img/people/vincenzo-1800.webp"
                  alt="Uomo sorridente in stile classico con gilet in tweed e camicia bianca, tocca la montatura dei suoi occhiali da sole marroni guardando in camera."
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 11 -->
-          <figure class="masonry-item">
+          <figure class="masonry-item" data-k="matteodentro">
             <img src="img/people/matteodentro-1200.webp"
                  data-full="img/people/matteodentro-1800.webp"
                  alt="Donna bionda indossa occhiali da sole sportivi a mascherina con lenti specchiate rosse e montatura bianca."
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 12 -->
-          <figure class="masonry-item">
+          <figure class="masonry-item" data-k="annagrunge">
             <img src="img/people/annagrunge-1200.webp"
                  data-full="img/people/annagrunge-1800.webp"
                  alt="Ottica sorridente appoggiata al bancone del negozio con occhiali da vista in metallo sottile."
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 13 — ALT DA SCRIVERE -->
-          <figure class="masonry-item">
+          <!-- ALT DA SCRIVERE -->
+          <figure class="masonry-item" data-k="patrickcaffe">
             <img src="img/people/patrickcaffe-1200.webp"
                  data-full="img/people/patrickcaffe-1800.webp"
                  alt="TODO"
                  loading="lazy" decoding="async">
           </figure>
 
-          <!-- 14 — NOME FILE DA VERIFICARE: "nicogreen" non esiste nel vecchio works.html.
+          <!-- NOME FILE DA VERIFICARE: "nicogreen" non esisteva nel vecchio works.html.
                     I file "nico" erano: nicosolenero, nicovistanero, nicovistablu.
                     ALT DA SCRIVERE -->
-          <figure class="masonry-item">
+          <figure class="masonry-item" data-k="nicogreen">
             <img src="img/people/nicogreen-1200.webp"
                  data-full="img/people/nicogreen-1800.webp"
                  alt="TODO"
                  loading="lazy" decoding="async">
           </figure>
 
-          <figure class="masonry-item">
+          <!-- foto-occhiali: a tutta larghezza su mobile (class "wide") -->
+          <figure class="masonry-item wide" data-k="vistaice">
             <img src="img/occhiali/vistaice-1200.webp"
                  data-full="img/occhiali/vistaice.webp"
                  alt="Uomo sorridente in stile classico con gilet in tweed e camicia bianca, tocca la montatura dei suoi occhiali da sole marroni guardando in camera."
+                 loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="masonry-item" data-k="darioblack">
+            <img src="img/people/darioblack-1200.webp"
+                 data-full="img/people/darioblack-1800.webp"
+                 alt="Uomo sorridente in stile classico con gilet in tweed e camicia bianca, tocca la montatura dei suoi occhiali da sole marroni guardando in camera."
+                 loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="masonry-item" data-k="patrickcap">
+            <img src="img/people/patrickcap-1200.webp"
+                 data-full="img/people/patrickcap-1800.webp"
+                 alt="Ritratto street style con cappellino nero e grandi occhiali da vista neri spessi."
+                 loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="masonry-item" data-k="dianametal">
+            <img src="img/people/dianametal-1200.webp"
+                 data-full="img/people/dianametal-1800.webp"
+                 alt="Ritratto street style con cappellino nero e grandi occhiali da vista neri spessi."
                  loading="lazy" decoding="async">
           </figure>
 
@@ -255,20 +276,91 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    window.addEventListener('load', function () {
-      var grid = document.querySelector('.masonry');
-      if (!grid || typeof Masonry === 'undefined') return;
+    /* =========================================================================
+       GALLERIA — due ordini indipendenti + layout per breakpoint
 
-      imagesLoaded(grid, function () {
-        var msnry = new Masonry(grid, {
-          itemSelector: '.masonry-item',
-          percentPosition: true,
-          transitionDuration: '0.2s'
+       - Desktop (>=901px): Masonry a 3 colonne (impacchetta per altezza:
+         le orizzontali non lasciano buchi), ordine = ORDER_DESKTOP.
+       - Mobile  (<=900px):  griglia CSS a 2 colonne (appaiamento prevedibile),
+         ordine = ORDER_MOBILE; le .wide (foto-occhiali) vanno a tutta larghezza.
+
+       Per cambiare la sequenza su UN breakpoint, riordina SOLO la lista
+       corrispondente qui sotto. Le chiavi sono i data-k delle <figure>.
+       ========================================================================= */
+    var ORDER_DESKTOP = [
+      'armandomacchina','ilaria','irina','annabarbour','vistadragon',
+      'nicosolenero','dariopensa','noemiquadro','lucaoutgood','irinasmile',
+      'vincenzo','matteodentro','annagrunge','patrickcap','darioblack',
+      'vistaice','nicogreen','patrickcaffe','dianametal'
+    ];
+    var ORDER_MOBILE = [
+      'armandomacchina','ilaria','dariopensa','irina',
+      'annabarbour','nicosolenero','vistadragon','lucaoutgood','noemiquadro','irinasmile',
+      'matteodentro','annagrunge','patrickcap','vistaice','darioblack','nicogreen',
+      'vincenzo','dianametal','patrickcaffe'
+    ];
+
+    (function () {
+      var grid = document.querySelector('.masonry');
+      if (!grid) return;
+
+      var items = {};
+      Array.prototype.forEach.call(grid.querySelectorAll('.masonry-item'), function (el) {
+        var k = el.getAttribute('data-k');
+        if (k) items[k] = el;
+      });
+
+      var mq = window.matchMedia('(min-width: 901px)');
+      var msnry = null;
+
+      function reorder(order) {
+        var frag = document.createDocumentFragment();
+        order.forEach(function (k) { if (items[k]) frag.appendChild(items[k]); });
+        // eventuali figure non elencate restano in coda, nell'ordine attuale
+        Array.prototype.forEach.call(grid.querySelectorAll('.masonry-item'), function (el) {
+          if (order.indexOf(el.getAttribute('data-k')) === -1) frag.appendChild(el);
         });
+        grid.appendChild(frag);
+      }
+
+      function enableMasonry() {
+        if (typeof Masonry === 'undefined') { grid.classList.add('loaded'); return; }
+        if (!msnry) {
+          msnry = new Masonry(grid, {
+            itemSelector: '.masonry-item',
+            percentPosition: true,
+            transitionDuration: '0.2s'
+          });
+        } else {
+          msnry.reloadItems();
+        }
         grid.classList.add('loaded');
         msnry.layout();
+      }
+
+      function disableMasonry() {
+        if (msnry) { msnry.destroy(); msnry = null; } // rimuove gli stili inline
+        grid.classList.add('loaded');
+      }
+
+      function apply() {
+        if (mq.matches) {           // desktop: ordine desktop + Masonry
+          reorder(ORDER_DESKTOP);
+          enableMasonry();
+        } else {                    // mobile: griglia CSS + ordine mobile
+          disableMasonry();         // prima togli il posizionamento di Masonry
+          reorder(ORDER_MOBILE);
+        }
+      }
+
+      window.addEventListener('load', function () {
+        if (typeof imagesLoaded !== 'undefined') { imagesLoaded(grid, apply); }
+        else { apply(); }
       });
-    });
+
+      if (mq.addEventListener) { mq.addEventListener('change', apply); }
+      else { mq.addListener(apply); } // Safari datati
+    })();
   </script>
 
 </body>
